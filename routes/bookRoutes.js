@@ -1,11 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-let db_buku = [
-  { id: 1, title: "Laskar Pelangi", author: "Andrea Hirata" },
-  { id: 2, title: "Bumi Manusia", author: "Pramoedya Ananta Toer" }
-];
-let nextId = 3; 
+let db_buku = [];
+let nextId = 1; 
 
 const validateBook = (req, res, next) => {
   const { title, author } = req.body;
