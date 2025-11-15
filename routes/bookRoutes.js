@@ -7,11 +7,21 @@ let db_buku = [
 ];
 let nextId = 3; 
 
+const validateBook = (req, res, next) => {
+  const { title, author } = req.body;
+  
+  if (!title || !author) {
+    return res.status(400).json({ message: "Title dan author wajib diisi" });
+  }
+
+  next();
+};
+
 router.get('/', (req, res) => {
   res.status(200).json(db_buku);
 });
 
-router.post('/', (req, res) => {
+router.post('/', validateBook, (req, res) => {
   const { title, author } = req.body;
   
   const newBook = {
@@ -37,7 +47,7 @@ router.get('/:id', (req, res) => {
   res.status(200).json(book);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id', validateBook, (req, res) => {
   const bookId = parseInt(req.params.id);
   const bookIndex = db_buku.findIndex(b => b.id === bookId);
   
