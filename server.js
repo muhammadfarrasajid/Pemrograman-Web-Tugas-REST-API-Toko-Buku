@@ -6,6 +6,16 @@ const PORT = 3000;
 
 app.use(express.json());
 
+const logger = (req, res, next) => {
+  const timestamp = Math.floor(Date.now() / 1000); 
+
+  console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
+
+  next(); 
+};
+
+app.use(logger);
+
 app.get('/', (req, res) => {
   res.send('Selamat datang di Toko Buku API');
 });
