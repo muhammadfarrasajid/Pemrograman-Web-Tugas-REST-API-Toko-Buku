@@ -8,10 +8,8 @@ app.use(express.json());
 
 const logger = (req, res, next) => {
   const timestamp = Math.floor(Date.now() / 1000); 
-
   console.log(`[${timestamp}] ${req.method} ${req.originalUrl}`);
-
-  next(); 
+  next();
 };
 
 app.use(logger);
@@ -21,6 +19,14 @@ app.get('/', (req, res) => {
 });
 
 app.use('/books', bookRoutes); 
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  
+  res.status(500).json({ 
+    message: "Terjadi kesalahan internal pada server" 
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
